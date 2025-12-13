@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Spinner from "../components/Spinner";
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 const ViewBook = () => {
   const [loading, setLoading] = useState(true);
@@ -10,7 +11,7 @@ const ViewBook = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/book/${id}`)
+      .get(`${API_BASE_URL}/${id}`)
       .then((response) => {
         setBook(response.data);
         console.log("Book data----------------:", response);
